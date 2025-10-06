@@ -1,0 +1,47 @@
+plan_evaluation_task:
+  description: >
+    Analyze the product idea: {product_idea}
+    Break it down into key areas such as market, competitors,
+    target audience, technical feasibility, monetization, and risks.
+    Outline 2–3 research questions for each area to guide deeper analysis.
+  expected_output: >
+    A short list of 5–6 evaluation areas, each with 2–3 questions
+    that the researcher should investigate.
+  agent: planner
+  output_file: output/plan_evaluation_task.md
+
+perform_research_task:
+  description: >
+    Conduct focused research based on the planner’s outline for the product idea: {product_idea}.
+    Look for credible and recent information on market trends, competitors,
+    user segments, and monetization approaches.
+  expected_output: >
+    A concise summary with bullet points highlighting the most relevant findings
+    for each evaluation area, including company names, statistics, or insights.
+  agent: researcher
+  output_file: output/perform_research_task.md
+
+analyze_strategy_task:
+  description: >
+    Review the research results for {product_idea} and perform a strategic analysis.
+    Identify strengths, weaknesses, opportunities, and threats (SWOT).
+    Suggest 2–3 monetization models and note any key risks or feasibility issues.
+  expected_output: >
+    A clear SWOT analysis plus short notes on monetization options and major risks.
+  agent: analyst
+  context:
+    - perform_research_task
+  output_file: output/analyze_strategy_task.md
+
+write_report_task:
+  description: >
+    Summarize all insights about {product_idea} into a final evaluation report.
+    Include an executive summary followed by brief sections for
+    Market, Competitors, Feasibility, SWOT, Monetization, and Next Steps. 
+    Make sure the report is less than 2000 words.
+  expected_output: >
+    A well-structured Markdown report (3–5 short sections)
+    suitable for stakeholders or investors.
+    Make sure the report is less than 2000 words.
+  agent: writer
+  output_file: output/write_report_task.md
